@@ -1,67 +1,99 @@
-import React, { useState, useEffect } from 'react'
-import mp1 from "../../../assets/images/mostpopular/mp1.png"
-import mp2 from "../../../assets/images/mostpopular/mp2.png"
-import mp3 from "../../../assets/images/mostpopular/mp3.png"
-import MostPopularCard from '../../../components/cards/MostPopularCard'
-import { getpopulearProducts } from '../../../API/userApi'
+import React, { useState, useEffect } from "react";
+import MostPopularCard from "../../../components/cards/MostPopularCard";
+import { getpopulearProducts } from "../../../API/userApi";
 import { useNavigate } from "react-router-dom";
 
 function MostPopular() {
-
   const [popularProducts, setPopularProducts] = useState([]);
-
-
-  console.log(popularProducts, "popular products >>>>>>>");
-  
   const navigate = useNavigate();
+
   useEffect(() => {
     getpopulearProducts(setPopularProducts);
-  }, [])
+  }, []);
 
   return (
-    <div className='most-popular flex flex-col justify-between  w-full aspect-[1440/637] mb-[2vw] '>
-      {/* Header  Section  */}
-      <div className=" h-[10%] w-full flex">
-        <div className="w-full  flex-col justify-start px-1">
-          <h3 className='text-[1.5vw]'>Most Popular</h3>
-          <p className='text-[1vw]'>Showcase your most popular products, front and center.</p>
+    <div className="most-popular flex flex-col  w-full mb-[3vw]">
+      {/* 🧭 Header Section */}
+      <div className="w-full flex flex-wrap justify-between items-center mb-6 px-4 md:px-6">
+        <div className="flex flex-col justify-start  sm:max-w-[70%] md:max-w-[60%]">
+          <h3
+            className="
+              font-semibold text-gray-900
+              text-[clamp(1.5rem,2.1vw,2.5rem)]
+            "
+          >
+            Most Popular
+          </h3>
+
+          <p
+            className="
+              text-gray-500  
+              text-[clamp(1.1rem,1.5vw,2.1rem)]
+            "
+          >
+            Showcase your most popular products, front and center.
+          </p>
         </div>
-        <div onClick={()=>navigate('/collections')} className="w-full  flex text-[1.3vw] items-center justify-end px-4">
-          <a href="#">View All &rarr;</a>
+
+        <div
+          onClick={() => navigate("/collections")}
+          className="
+           text-black md:text-gray-700 w-full md:w-auto font-medium cursor-pointer hover:text-gray-900
+            text-[clamp(1.3rem,1.7vw,2.3rem)] flex justify-end items-end
+            mt-3 sm:mt-0
+          "
+        >
+          <p>View All &rarr;</p>
         </div>
       </div>
-      {/* End of Header Section */}
 
-      {/* Starting Card Section */}
-      <div className=" w-full flex justify-between aspect-[1440/541] ">
-
+      {/* 🛍️ Card Section */}
+      <div
+        className=" 
+          flex gap-5 px-6 snap-x snap-mandatory 
+          overflow-x-auto scrollbar-hide
+          justify-between xl:justify-around
+        "
+        style={{
+          WebkitOverflowScrolling: "touch",
+          msOverflowStyle: "none",
+          scrollbarWidth: "none",
+        }}
+      >
         {popularProducts.map((product) => (
-          <MostPopularCard
-            click={() => navigate(`/product/${product._id}`)}
-            image={product.images[0]}
-            title={product.productName}
-            offer={product.discount}
-            price={product.rate}
-          />
-        ))} 
-
-        {/* <MostPopularCard
-            image={mp2}
-            title="Card Title 2"
-            offer="10%"
-            price="Third sample card description."
-          />
-          <MostPopularCard
-            image={mp3}
-            title="Card Title 3"
-            offer="10%"
-            price="Third sample card description."
-          /> */}
-
+          <div
+            key={product._id}
+            className="
+              snap-center flex-shrink-0 shadow my-[5%]
+              w-[60%] sm:w-[60%] md:w-[40%] lg:w-[30%] xl:w-[22%]
+              transition-transform duration-300 hover:scale-[1.03]
+            "
+          >
+            <MostPopularCard
+              click={() => navigate(`/product/${product._id}`)}
+              image={product.images[0]}
+              title={product.productName}
+              offer={product.discount}
+              price={product.rate}
+            />
+          </div>
+        ))}
       </div>
 
+      {/* Hide scrollbar across browsers */}
+      <style>
+        {`
+          .scrollbar-hide::-webkit-scrollbar {
+            display: none;
+          }
+          .scrollbar-hide {
+            -ms-overflow-style: none;
+            scrollbar-width: none;
+          }
+        `}
+      </style>
     </div>
-  )
+  );
 }
 
-export default MostPopular
+export default MostPopular;

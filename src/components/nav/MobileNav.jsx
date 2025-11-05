@@ -1,49 +1,75 @@
-import React, { useState } from 'react';
-import { FaBars, FaTimes, FaShoppingBasket, FaUser, FaBox } from 'react-icons/fa';
-import logo from '../../assets/images/home/logo.png';
-import { useNavigate } from 'react-router-dom';
+// import React from 'react';
+import { FaHome, FaShoppingBag, FaUser, FaBox, FaShoppingCart } from 'react-icons/fa';
+import { useNavigate, useLocation } from 'react-router-dom';
 
 function MobileNav() {
-  const [open, setOpen] = useState(false);
   const navigate = useNavigate();
+  const location = useLocation();
+
+  // Helper to check active page
+  const isActive = (path) => location.pathname === path;
 
   return (
-    <div className="w-full  fixed top-0 left-0 z-20 ">
-        {/* Navbar header */}
-      <div className="flex justify-between items-center px-4 py-3 ">
-        {/* Logo */}
-        <img
-          src={logo}
-          alt="logo"
-          className="w-28 cursor-pointer p-2 backdrop-blur-lg rounded-xl "
+    <div className="fixed bottom-4 left-1/2 transform -translate-x-1/2 z-50">
+      <div className="flex justify-around items-center w-[90vw] max-w-[400px] bg-white/10 backdrop-blur-lg rounded-full shadow-xl py-3 px-4 border border-white/30">
+        
+        {/* Home */}
+        <button
           onClick={() => navigate('/')}
-        />
+          className={`flex flex-col items-center text-[1.3rem] transition-all ${
+            isActive('/') ? 'text-black scale-110' : 'text-gray-700'
+          }`}
+        >
+          <FaHome />
+          {/* <span className="text-[0.7rem] mt-1">Home</span> */}
+        </button>
 
-        {/* Menu toggle button */}
-        <button onClick={() => setOpen(!open)} className="text-3xl p-2 bg-white/25 backdrop-blur-xl rounded-lg">
-          {open ? <FaTimes /> : <FaBars />}
+        {/* Shop */}
+        <button
+          onClick={() => navigate('/collections')}
+          className={`flex flex-col items-center text-[1.3rem] transition-all ${
+            isActive('/collections') ? 'text-black scale-110' : 'text-gray-700'
+          }`}
+        >
+          <FaShoppingBag />
+          {/* <span className="text-[0.7rem] mt-1">Shop</span> */}
+        </button>
+
+        
+        {/* Profile */}
+        <button
+          onClick={() => navigate('/address')}
+          className={`flex flex-col items-center text-[1.3rem] transition-all ${
+            isActive('/address') ? 'text-black scale-110' : 'text-gray-700'
+          }`}
+        >
+          <FaUser />
+          {/* <span className="text-[0.7rem] mt-1">Profile</span> */}
+        </button>
+
+
+        {/* Blog */}
+        <button
+          onClick={() => navigate('/orders')}
+          className={`flex flex-col items-center text-[1.3rem] transition-all ${
+            isActive('/orders') ? 'text-black scale-110' : 'text-gray-700'
+          }`}
+        >
+          <FaBox />
+          {/* <span className="text-[0.7rem] mt-1">Blog</span> */}
+        </button>
+
+        {/* Cart */}
+        <button
+          onClick={() => navigate('/cart')}
+          className={`flex flex-col items-center text-[1.3rem] transition-all ${
+            isActive('/cart') ? 'text-black scale-110' : 'text-gray-700'
+          }`}
+        >
+          <FaShoppingCart />
+          {/* <span className="text-[0.7rem] mt-1">Cart</span> */}
         </button>
       </div>
-
-      {/* Dropdown menu */}
-      {open && (
-         <div
-        className={`absolute top-[1.3rem]  right-[4rem] h-auto w-[35%]  backdrop-blur-md shadow-lg rounded-xl transform transition-transform duration-300 ease-in-out ${
-          open ? 'translate-x-0' : '-translate-x-full'
-        }`}
-      >
-        <ul className="flex flex-col items-center px-6 py-6 space-y-5 text-lg font-semibold">
-          <li onClick={() => { navigate('/collections'); setOpen(false); }} className="cursor-pointer">Collections</li>
-          <li onClick={() => { navigate('/blog'); setOpen(false); }} className="cursor-pointer">Blog</li>
-          <li onClick={() => { navigate('/support'); setOpen(false); }} className="cursor-pointer">Support</li>
-          <li className="flex gap-6 text-xl pt-4">
-            <FaUser onClick={() => { navigate('/address'); setOpen(false); }} className="cursor-pointer" />
-            <FaShoppingBasket onClick={() => { navigate('/cart'); setOpen(false); }} className="cursor-pointer" />
-            <FaBox onClick={() => { navigate('/orders'); setOpen(false); }} className="cursor-pointer" />
-          </li>
-        </ul>
-      </div>
-      )}
     </div>
   );
 }
