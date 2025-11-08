@@ -1,8 +1,5 @@
 import React, { useEffect, useState } from "react";
 import ProductListCard from "../../components/cards/ProductListCard";
-import drinkpurple from "../../assets/images/collections_page/drinkpurple.png";
-import drinkgreen from "../../assets/images/collections_page/drinkgreen.png";
-import drinkyellow from "../../assets/images/collections_page/drinkyellow.png";
 import { useNavigate } from "react-router-dom";
 
 
@@ -32,7 +29,7 @@ const ProductList = ({ isOpen, productData, productLengthdata }) => {
 
 
   return (
-    <div className="w-full h-full flex flex-wrap gap-5 justify-start">
+    <div className="w-full h-full  flex flex-wrap gap-5 justify-start">
       {product?.slice(0, isOpen ? 9 : 12)?.map((product) => (
         <ProductListCard
           key={product._id}
@@ -42,7 +39,7 @@ const ProductList = ({ isOpen, productData, productLengthdata }) => {
           image={product.images[0]}
           price={product.rate}
           isOpen={isOpen} />
-
+ 
       ))}
     </div>
   );

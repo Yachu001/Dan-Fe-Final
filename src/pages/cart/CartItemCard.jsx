@@ -6,59 +6,75 @@ function CartItemCard({ id, name, brand, image, price, qty, productId, onDelete,
   const navigate = useNavigate();
 
   const handleIncrease = (e) => {
-      e.stopPropagation();
+    e.stopPropagation();
     onQuantityChange(id, qty + 1);
   };
 
   const handleDecrease = (e) => {
-      e.stopPropagation();
+    e.stopPropagation();
     if (qty > 1) onQuantityChange(id, qty - 1);
   };
 
   return (
-    <div onClick={() => navigate(`/product/${productId}`)} className="w-full aspect-[884/125] flex justify-between items-center border-b px-[1vw] pt-[1vw] cursor-pointer hover:bg-gray-100 transition">
-      <div className="w-[36.1%] aspect-[319/90] flex justify-between items-center">
-        <div className="w-[33%] aspect-[103/90] bg-[#f4f4f4]">
-          <img src={image} alt="no" className="w-full h-full object-center rounded-md" />
+    <div
+      onClick={() => navigate(`/product/${productId}`)}
+      className="w-full bg-white flex flex-col sm:flex-row justify-between items-center border-b p-[3vw] sm:p-[1vw] gap-4 sm:gap-0 cursor-pointer hover:bg-gray-50 transition-all"
+    >
+      {/* LEFT: Image + Product Info */}
+      <div className="flex w-full sm:w-[36%] items-center gap-[3vw] sm:gap-[1vw]">
+        <div className="w-[25vw] sm:w-[6vw] aspect-square bg-[#f4f4f4] rounded-lg overflow-hidden">
+          <img src={image} alt={name} className="w-full h-full object-cover rounded-md" />
         </div>
-        <div className="w-[66%] aspect-[205/60] overflow-hidden flex flex-col justify-between">
-          <div className="w-full h-[54%] text-[1.2vw] text-ellipsis line-clamp-2">{name}</div>
-          <div className="w-full h-[35%] text-[.9vw] text-black/55">{brand}</div>
+
+        <div className="flex flex-col justify-between w-[70%] sm:w-[66%]">
+          <p className="text-[clamp(1.5rem,1.6vw,1.7rem)] font-medium leading-snug line-clamp-2">
+            {name}
+          </p>
+          <p className="text-[clamp(1.3rem,1.5vw,1.7rem)] text-gray-500">{brand}</p>
         </div>
       </div>
 
-      <div className="w-[52%] aspect-[447/27] flex">
-        <div className="w-1/3 h-full flex items-center justify-between pr-[3vw]">
-          {/* Minus */}
-          <button
-            onClick={handleDecrease}
-            className="h-[90%] aspect-square flex justify-center items-center pb-[.3vw] text-[1.5vw] font-bold border rounded-full hover:bg-gray-200 transition"
-          >
-            -
-          </button>
+      {/* RIGHT: Quantity + Price + Delete */}
+      <div className="flex flex-wrap sm:flex-nowrap justify-between sm:justify-around w-full sm:w-[60%] items-center gap-4 sm:gap-0 mt-3 sm:mt-0">
+        {/* Capsule Quantity Controls */}
+        <div className="flex items-center justify-between w-[45%] sm:w-[30%]">
+          <div className="flex items-center justify-between bg-[#D9D9D9] rounded-full w-full sm:w-[8vw] md:w-full h-[10vw] sm:h-[2.5vw] px-[3vw] sm:px-[0.8vw] shadow-inner">
+            <button
+              onClick={handleDecrease}
+              disabled={qty <= 1}
+              className={`text-[clamp(1.2rem,1.6vw,1.3rem)] font-bold px-[0.5vw] transition ${
+                qty <= 1 ? "text-gray-400 cursor-not-allowed" : "hover:text-black text-gray-700"
+              }`}
+            >
+              −
+            </button>
 
-          {/* Quantity */}
-          <span className="text-[1.5vw] w-[3vw] h-[2vw] font-semibold flex justify-center items-center bg-[#D9D9D9] rounded-[.5vw]">
-            {qty}
-          </span>
+            <span className="text-[clamp(1rem,1.5vw,1.2rem)] font-semibold select-none">
+              {qty}
+            </span>
 
-          {/* Plus */}
-          <button
-            onClick={handleIncrease}
-            className="h-[90%] aspect-square flex justify-center items-center pb-[.3vw] text-[1.5vw] font-bold border rounded-full hover:bg-gray-200 transition"
-          >
-            +
-          </button>
+            <button
+              onClick={handleIncrease}
+              className="text-[clamp(1.2rem,1.6vw,1.3rem)] font-bold px-[0.5vw] hover:text-black text-gray-700 transition"
+            >
+              +
+            </button>
+          </div>
         </div>
 
-        <div className="w-1/3 h-full flex justify-end pl-[2vw] items-center text-[1.5vw]">
-          <h5>AED{(price * qty).toFixed(2)}</h5>
+        {/* Price */}
+        <div className="text-[clamp(1rem,1.5vw,1.7rem)] font-semibold w-[30%] sm:w-[25%] text-center sm:text-right">
+          AED {(price * qty).toFixed(2)}
         </div>
 
-        <div className="w-1/3 h-full flex justify-end px-[2vw]">
+        {/* Delete Button */}
+        <div className="w-[15%] flex justify-center sm:justify-end">
           <button
-            onClick={(e) => {e.stopPropagation(); onDelete(id)}}
-            className="text-[1.8vw] cursor-pointer hover:text-red-600 transition"
+            onClick={(e) => {
+              e.stopPropagation();
+              onDelete(id);
+            }}
+            className="text-[clamp(1.5rem,2vw,1.8rem)] text-gray-500 hover:text-red-600 transition"
           >
             <RiDeleteBin6Fill />
           </button>

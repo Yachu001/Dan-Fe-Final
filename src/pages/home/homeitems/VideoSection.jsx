@@ -23,7 +23,7 @@ function VideoSection() {
     <div className='w-full aspect-[1440/515] bg-amber-300 relative rounded-[1.5vw] mt-[2%]'>
         <video 
           ref={videoRef}
-          className='w-full aspect-[1440/750] md:aspect-[1440/650] lg:aspect-[1440/555] object-cover object-center overflow-hidden rounded-[1.5vw] '
+          className='w-full aspect-[1440/650] md:aspect-[1440/550] lg:aspect-[1440/515] object-cover object-center overflow-hidden rounded-[1.5vw] '
           src={vid}
           autoPlay
           muted

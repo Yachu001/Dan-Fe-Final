@@ -11,7 +11,7 @@ function MobileNav() {
 
   return (
     <div className="fixed bottom-4 left-1/2 transform -translate-x-1/2 z-50">
-      <div className="flex justify-around items-center w-[90vw] max-w-[400px] bg-white/10 backdrop-blur-lg rounded-full shadow-xl py-3 px-4 border border-white/30">
+      <div className="flex justify-around items-center w-[90vw] max-w-[400px] bg-black/20 backdrop-blur-lg rounded-full shadow-xl py-3 px-4 border border-white/30">
         
         {/* Home */}
         <button

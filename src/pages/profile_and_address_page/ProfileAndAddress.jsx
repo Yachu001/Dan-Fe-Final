@@ -1,27 +1,37 @@
 import React from 'react'
-import Nav from '../../components/nav/Nav'
-import PaymentCard from '../../components/cards/PaymentCard'
-import ProfileSection from './ProfileSection'
-import AddressSection from './AddressSection'
-import MobileNav from '../../components/nav/MobileNav'
+import Nav from '../../components/nav/Nav';
+import PaymentCard from '../../components/cards/PaymentCard';
+import ProfileSection from './ProfileSection';
+import AddressSection from './AddressSection';
+import MobileNav from '../../components/nav/MobileNav';
+import Footer from '../home/homeitems/Footer.jsx'
 
 function ProfileAndAddress() {
   return (
-    <div className='w-full min-h-[80vh] bg-[#0000000D] relative pt-[12.22%] pl-[3.12%] pr-[6.39%] pb-[2vw]'>
+    <div className='w-full min-h-[80vh]  relative pt-[5%] md:pt-[5%] lg:pt-[10.22%] px-[3.12%]  pb-[2vw]'>
+      {/* Nav Section */}
       <div className="hidden lg:block">
-                    <Nav />
-                </div>
-                <div className="block lg:hidden ">
-                    <MobileNav />
-                </div>
-      <div className="w-full flex flex-wrap justify-between bg-amber mb-[2vw]">
-        <div className="md:w-[62.62%] w-[100%] flex flex-col gap-[2vw]">
+        <Nav />
+      </div>
+      <div className="block lg:hidden">
+        <MobileNav />
+      </div>
+
+      {/* Main Content */}
+      <div className="w-full  flex flex-col lg:flex-row justify-between gap-[2vw] mb-[2vw]">
+        {/* Left Section */}
+        <div className="lg:w-[63%]  w-full  flex flex-col gap-[12vw] md:gap-[10vw] lg:gap-[2vw]">
           <ProfileSection />
           <AddressSection />
         </div>
-        <div className="md:w-[33.77%] md:mt-[20px] mt-[30px] w-[100%] aspect-[440/530]">
+
+        {/* Right Section (Stacks below on small screens) */}
+        <div className=" w-full lg:w-[35%] flex justify-center items-start   ">
           <PaymentCard />
         </div>
+      </div>
+      <div className="my-[11%] md:my-[3%]">
+        <Footer />
       </div>
     </div>
   )

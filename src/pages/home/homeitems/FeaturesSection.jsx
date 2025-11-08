@@ -14,23 +14,23 @@ function FeaturesSection() {
           <h4 className="text-[4.5vw] md:text-[2.7vw] lg:text-[2.2vw] font-semibold">
             Highlight What Makes You Stand Out
           </h4>
-          <p className="text-[3.7vw] md:text-[2.2vw] lg:text-[1.2vw] text-gray-700 mt-2">
+          <p className="text-[3.7vw] md:text-[2.2vw] lg:text-[1.19vw] text-gray-700 mt-2">
             Use this section to show off the key features like these.
           </p>
         </div>
 
         {/* Cards Section */}
         <div
-          className="
-            w-full flex flex-wrap justify-center items-center 
+          className=" 
+            w-full flex flex-wrap justify-center lg:justify-between items-center 
             gap-[4vw] md:gap-[2vw] lg:gap-[1.5vw]
-            px-[2vw]
+            
           "
         >
           {/* 1️⃣ Card 1 */}
           <div
             className="
-              w-[85%] sm:w-[70%] md:w-[45%] lg:w-[30%]
+              w-[85%] sm:w-[85%] md:w-[47%] lg:w-[31.3%]
               flex justify-center
             "
           >
@@ -44,7 +44,7 @@ function FeaturesSection() {
           {/* 2️⃣ Card 2 */}
           <div
             className="
-              w-[85%] sm:w-[70%] md:w-[45%] lg:w-[30%]
+              w-[85%] sm:w-[70%] md:w-[45%] lg:w-[32%]
               flex justify-center
             "
           >

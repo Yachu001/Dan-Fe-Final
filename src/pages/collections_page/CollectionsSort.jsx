@@ -6,4 +6,4 @@ function CollectionsSort({}) {
   )
 }
 
-export default CollectionsSort
+export default CollectionsSort 

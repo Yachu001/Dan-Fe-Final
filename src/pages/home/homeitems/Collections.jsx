@@ -14,12 +14,12 @@ function Collections() {
   return (
     <div className="w-full flex flex-col justify-center mb-[4vw]">
       {/* 🧭 Header Section */}
-      <div className="flex flex-wrap justify-between items-center mb-[6%] md:mb-[4%] md:px-6">
+      <div className="flex flex-wrap justify-between items-center mb-[6%] md:mb-[4%] ">
         <div className="flex flex-col justify-start">
-          <h3 className="text-[clamp(1.7rem,2.3vw,2.7rem)] font-semibold">
+          <h3 className="text-[clamp(1.3rem,1.5vw,1.7rem)] lg:text-[clamp(1.5rem,1.7vw,1.9rem)] font-semibold">
             Our Collections
           </h3>
-          <p className="text-[clamp(1.2rem,1.6vw,2.2rem)] text-gray-500">
+          <p className="text-[clamp(.9rem,1.1vw,1.3rem)] lg:text-[clamp(1rem,1.5vw,1.9rem text-gray-500">
             Showcase all of the different collections you have to offer.
           </p>
         </div>
@@ -31,7 +31,7 @@ function Collections() {
           onClick={() => navigate("/collections")}
           className="
            text-black md:text-gray-700 w-full md:w-auto font-medium cursor-pointer hover:text-gray-900
-            text-[clamp(1.3rem,1.7vw,2.3rem)] flex justify-end items-end
+            text-[clamp(1.1rem,1.3vw,1.5rem)] lg:text-[clamp(1.1rem,1.5vw,1.9rem)] flex justify-end items-end
             mt-3 sm:mt-0
           "
         >
@@ -41,12 +41,12 @@ function Collections() {
 
       {/* 🛍️ Card Section */}
       <div
-        className="
-          flex gap-6 px-6 my-[10%] md:my-[2%]
+        className=" 
+          flex gap-6  my-[10%] md:my-[0%]
           overflow-x-auto scrollbar-hide
           snap-x snap-mandatory
           justify-start
-          xl:justify-center
+          xl:justify-between
           flex-nowrap xl:flex-wrap
         "
       >
@@ -55,7 +55,7 @@ function Collections() {
             key={index}
             className="
               snap-center flex-shrink-0
-              w-[75%] sm:w-[60%] md:w-[40%] lg:w-[33%] xl:w-[30%]
+              w-[75%] sm:w-[60%] md:w-[40%] lg:w-[31.5%]
               transition-transform duration-300 hover:scale-[1.03]
             "
           >

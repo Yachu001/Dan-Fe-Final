@@ -13,7 +13,7 @@ function CategoryList({ onFirstCategorySelect }) {
 
 
 
-  useEffect(() => {
+  useEffect(() => { 
     getcategory(setCategory);
   }, [])
 
@@ -48,7 +48,7 @@ function CategoryList({ onFirstCategorySelect }) {
 
 
   return (
-    <div className='w-full h-full  px-[6.7%] pt-[2.54%]'>
+    <div className='w-full h-full    pt-[2.5%]'>
       <div className="w-full  h-full">
         {category.map((item) => (
           <div key={item._id} onClick={() => handleCategoryClick(item._id, item.category)} className="relative w-full aspect-[350/71] bg-white rounded-[1vw] mb-[3.5%]">
@@ -62,12 +62,12 @@ function CategoryList({ onFirstCategorySelect }) {
                   <CgArrowBottomLeft className='text-[1.4vw]' /> : <CgArrowTopRight className='text-[1.4vw]' />}
               </button>
             </div>
-            <div  className="w-full h-full pl-[5.14%] flex items-center text-[1.6vw] cursor-pointer">
+            <div  className="w-full h-full pl-[5.14%] flex items-center text-[3.3vw] md:text-[2.3vw] lg:text-[1.9vw] cursor-pointer">
               <h5 className='text-[#F2591A] font-semibold'>{item.category}</h5>
             </div>
             <div className="w-full">
               {openSubcategory === item._id ?
-                <ul className="w-full  pl-[5.14%] flex flex-col justify-center items-center text-[1.6vw]">
+                <ul className="w-full  pl-[5%] pb-[15%] flex flex-col justify-center items-center gap-[2.5vw] md:gap-[2vw] lg:gap-[1.5vw] xl:gap-[1vw] text-[2.5vw] md:text-[2vw] lg:text-[1.6vw]">
                   {item.subCategories.map((sub, index) => (
                     <li key={index} className='w-full h-[3vw] flex ju '>{sub.name}</li>
                   ))}

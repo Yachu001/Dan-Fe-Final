@@ -38,10 +38,10 @@ function Testimonal() {
   return (
     <div
       className="
-        w-full relative flex flex-col justify-center
-        bg-black/10 rounded-[1vw] mb-[3vh]
+        w-full relative flex flex-col justify-center 
+        bg-[#F2F2F2] rounded-[1vw] mb-[3vh]
         aspect-[1440/638]
-        md:aspect-auto md:rounded-[2vw] md:p-4
+        md:aspect-auto md:rounded-[2vw] px-[2%] lg:px-[10%] py-[5%]
       "
     >
       {/* ---------- 🖥️ DESKTOP VIEW ---------- */}
@@ -53,13 +53,16 @@ function Testimonal() {
           disableNext={currentIndex === testimonals.length - 1}
         />
 
-        <div className="w-full h-[75%] aspect-[1440/478] flex flex-col justify-between">
+        <div className="w-full h-[65%] aspect-[1440/478] flex flex-col justify-between">
           <TestimonialCard
             image={currentTestimonial?.image?.[0]}
             quote={currentTestimonial?.message}
             rating={currentTestimonial?.starRating}
             name={currentTestimonial?.name}
           />
+                      
+        </div>
+        <div className="H-[25%]">
           <TestimonalClients clients={brand} />
         </div>
       </div>
