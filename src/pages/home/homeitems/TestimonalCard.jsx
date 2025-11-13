@@ -1,5 +1,6 @@
 import React from "react";
-import star from "../../../assets/images/testimonals/star.png";
+// import star from "../../../assets/images/testimonals/star.png";
+import star from "../../../assets/images/testimonals/goldstar.png";
 
 function TestimonialCard({ image, quote, rating, name }) {
   const renderStars = (rating) => {

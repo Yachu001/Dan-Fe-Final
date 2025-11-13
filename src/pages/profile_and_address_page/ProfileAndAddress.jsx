@@ -8,7 +8,7 @@ import Footer from '../home/homeitems/Footer.jsx'
 
 function ProfileAndAddress() {
   return (
-    <div className='w-full min-h-[80vh]  relative pt-[5%] md:pt-[5%] lg:pt-[10.22%] px-[3.12%]  pb-[2vw]'>
+    <div className='w-full min-h-[80vh] bg-[#f2f2f2]  relative pt-[5%] md:pt-[5%] lg:pt-[10.22%] px-[3.12%]  pb-[2vw] mb-[9vw] md:mb-[2vw] '>
       {/* Nav Section */}
       <div className="hidden lg:block">
         <Nav />
@@ -30,9 +30,9 @@ function ProfileAndAddress() {
           <PaymentCard />
         </div>
       </div>
-      <div className="my-[11%] md:my-[3%]">
+      {/* <div className="my-[11%] md:my-[3%]">
         <Footer />
-      </div>
+      </div> */}
     </div>
   )
 }

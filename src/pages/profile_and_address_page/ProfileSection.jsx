@@ -1,5 +1,4 @@
 import React, { useState } from 'react'
-import selectedmark from "../../assets/images/profileandaddress/selectedmark.png"
 import trucktrack from '../../assets/images/login/trucktrack.png'
 import alertbell from '../../assets/images/login/alertbell.png'
 import reviewstar from '../../assets/images/login/reviewstar.png'
@@ -51,11 +50,11 @@ function ProfileSection() {
         {/* Left side */}
         <div className=" lg:w-[50%] flex flex-col gap-[5vw] md:gap-[1.5vw] lg:gap-[.5vw]">
           {/* Login block */}
-          <div className="w-[65%]  lg:w-[60.15%] aspect-[140/28] flex justify-start gap-[3%] items-center ">
-            <div className="w-[20%] aspect-[5/4] bg-[#D8D8D8] rounded-[.5vw] text-[6vw] md:text-[6vw] lg:text-[2vw] font-semibold flex items-center justify-center">
+          <div className="w-[55%] lg:w-[45%] aspect-[140/28] flex justify-between gap-[3%] items-center ">
+            <div className="w-[15%] aspect-[5/4] bg-[#D8D8D8] rounded-[.5vw] text-[4vw] md:text-[4vw] lg:text-[1.5vw] font-semibold flex items-center justify-center">
               <FaUser />
             </div>
-            <div className="w-[65%] h-[75%] flex gap-[2%] items-center justify-start ">
+            <div className="w-[65%] h-[75%] flex gap-[12%] items-center justify-start  ">
               <div className=" text-[5vw] md:text-[4vw] lg:text-[1.3vw]  font-semibold text-[#F2591A]">
                 LOGIN 
               </div>
@@ -65,19 +64,20 @@ function ProfileSection() {
           </div>
 
           {/* Customer name */}
-          <div className="lg:ml-[15%] w-full flex overflow-hidden justify-start gap-[2vw] ">
+          <div className="ml-[7%] lg:ml-[15%] w-full flex overflow-hidden justify-start gap-[2vw] ">
             <div className=" text-black text-[5vw] md:text-[4vw] lg:text-[1.3vw]  font-semibold">
               Customer
             </div>
-            <div className="max-w-[12vw] text-[1.1vw] font-bold text-black/55  ">
+            <div className="max-w-[12vw] text-[1.1vw] font-semibold text-black/55  ">
               <p className='hover:overflow-x-visible text-[5vw] md:text-[4vw] lg:text-[1.3vw]  '>{name}</p>
             </div>
           </div>
           {/* Logout button */}
 
           {isOpen ? (
-            <div className="w-full flex  items-center justify-center md:justify-start  mt-[2vw]">
-              <button onClick={handleLogout } className='w-[50%] md:w-[50%] lg:w-[65%] aspect-[5/1] bg-black text-white rounded-[4vw] md:rounded-[3vw] font-semibold text-[5vw] md:text-[5vw] lg:text-[1.9vw] hover:text-orange-500 hover:scale-105 transition-all duration-300 ease-in-out '>Logout</button>
+            <div className="w-full flex  lg:ml-[15%]  items-center justify-center md:justify-start  mt-[2vw]">
+              <button onClick={handleLogout } className='w-[50%] md:w-[50%] lg:w-[60%] aspect-[5/1] bg-black text-white rounded-[4vw] md:rounded-[3vw] font-semibold text-[5vw] md:text-[5vw] lg:text-[1.9vw] xl:text-[1.5vw]
+               hover:text-orange-500 hover:scale-105 transition-all duration-300 ease-in-out '>Logout</button>
             </div>
           ) : null}
         </div>

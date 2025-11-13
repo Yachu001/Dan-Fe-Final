@@ -1,6 +1,7 @@
 import React from "react";
 import { RiDeleteBin6Fill } from "react-icons/ri";
 import { useNavigate } from "react-router-dom";
+import aedicon from "../../assets/images/main/aedicon.png"
 
 function CartItemCard({ id, name, brand, image, price, qty, productId, onDelete, onQuantityChange }) {
   const navigate = useNavigate();
@@ -18,7 +19,7 @@ function CartItemCard({ id, name, brand, image, price, qty, productId, onDelete,
   return (
     <div
       onClick={() => navigate(`/product/${productId}`)}
-      className="w-full bg-white flex flex-col sm:flex-row justify-between items-center border-b p-[3vw] sm:p-[1vw] gap-4 sm:gap-0 cursor-pointer hover:bg-gray-50 transition-all"
+      className="w-full bg-white flex flex-col sm:flex-row justify-between items-center border-b border-[#C3C3C3] p-[3vw] sm:p-[1vw] gap-4 sm:gap-0 cursor-pointer hover:bg-gray-50 transition-all"
     >
       {/* LEFT: Image + Product Info */}
       <div className="flex w-full sm:w-[36%] items-center gap-[3vw] sm:gap-[1vw]">
@@ -27,15 +28,16 @@ function CartItemCard({ id, name, brand, image, price, qty, productId, onDelete,
         </div>
 
         <div className="flex flex-col justify-between w-[70%] sm:w-[66%]">
-          <p className="text-[clamp(1.5rem,1.6vw,1.7rem)] font-medium leading-snug line-clamp-2">
+          <p className="text-[clamp(1.3rem,1.5vw,1.7rem)] font-medium leading-snug line-clamp-2">
             {name}
           </p>
-          <p className="text-[clamp(1.3rem,1.5vw,1.7rem)] text-gray-500">{brand}</p>
+          <p className="text-[clamp(1.1rem,1.3vw,1.5rem)] text-gray-500">{brand}</p>
         </div>
       </div>
 
       {/* RIGHT: Quantity + Price + Delete */}
-      <div className="flex flex-wrap sm:flex-nowrap justify-between sm:justify-around w-full sm:w-[60%] items-center gap-4 sm:gap-0 mt-3 sm:mt-0">
+      <div className="flex flex-nowrap justify-between sm:justify-around w-full sm:w-[60%] items-center gap-4 sm:gap-0 mt-3 sm:mt-0">
+
         {/* Capsule Quantity Controls */}
         <div className="flex items-center justify-between w-[45%] sm:w-[30%]">
           <div className="flex items-center justify-between bg-[#D9D9D9] rounded-full w-full sm:w-[8vw] md:w-full h-[10vw] sm:h-[2.5vw] px-[3vw] sm:px-[0.8vw] shadow-inner">
@@ -63,9 +65,23 @@ function CartItemCard({ id, name, brand, image, price, qty, productId, onDelete,
         </div>
 
         {/* Price */}
-        <div className="text-[clamp(1rem,1.5vw,1.7rem)] font-semibold w-[30%] sm:w-[25%] text-center sm:text-right">
-          AED {(price * qty).toFixed(2)}
-        </div>
+        <div
+  className="
+    text-[clamp(1rem,1.5vw,1.7rem)]
+    font-semibold
+    w-[30%] sm:w-[25%]
+    text-center sm:text-right
+    flex items-center justify-center sm:justify-end
+  "
+>
+  <img
+    src={aedicon}
+    alt="AED"
+    className="h-[.7em] w-auto mr-[0.3em] inline-block align-baseline"
+  />
+  {(price * qty).toFixed(2)}
+</div>
+
 
         {/* Delete Button */}
         <div className="w-[15%] flex justify-center sm:justify-end">
@@ -74,7 +90,7 @@ function CartItemCard({ id, name, brand, image, price, qty, productId, onDelete,
               e.stopPropagation();
               onDelete(id);
             }}
-            className="text-[clamp(1.5rem,2vw,1.8rem)] text-gray-500 hover:text-red-600 transition"
+            className="text-[clamp(1.5rem,2vw,1.8rem)] text-black hover:text-red-600 transition"
           >
             <RiDeleteBin6Fill />
           </button>

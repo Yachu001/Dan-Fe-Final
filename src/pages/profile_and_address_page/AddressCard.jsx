@@ -4,7 +4,7 @@ import { MdLocalShipping } from "react-icons/md";
 import { FiCheckCircle } from "react-icons/fi";
 
 function AddressCard({
-  id,
+  // id,
   fullName,
   city,
   landmark,
@@ -20,11 +20,11 @@ function AddressCard({
 }) {
   return (
     <div
-      className={`relative  mb-4 w-[100%] flex flex-col justify-between py-[10%] md:py-[7%] lg:py-[5%] ${
+      className={`relative  mb-4 w-[100%] bg-white flex flex-col justify-between pb-[10%] md:pb-[7%] lg:pb-[3%] ${
         isSelected ? "aspect-[817/140]" : "aspect-[817/203]"
-      } bg-[#ffffff] shadow-xl rounded-[2vw]`}
+      }  shadow rounded-[2vw]`}
     >
-      <div className="absolute top-0 right-0 w-[25%] md:w-[20%] lg:w-[13.6%] aspect-[111/60] flex items-center justify-end bg-[#0000000D] rounded-bl-[1vw]
+      <div className="absolute top-0 right-0 w-[25%] md:w-[20%] lg:w-[13.6%] aspect-[111/60] flex items-center justify-end bg-[#f2f2f2] rounded-bl-[1vw]
       before:content-['']  before:absolute before:w-[1vw] before:h-[1vw] before:z-10 before:bg-[radial-gradient(circle_at_bottom_left,transparent_0%,_transparent_70%,#0000000D_71%,#0000000D_100%)] 
                  before:-top-[0vw] before:-left-[1vw] before:mask-shape
                  after:content-[''] after:absolute after:w-[1vw] after:h-[1vw] after:z-10 after:bg-[radial-gradient(circle_at_bottom_left,transparent_0%,_transparent_70%,#0000000D_71%,#0000000D_100%)]
@@ -38,21 +38,20 @@ function AddressCard({
       </div>
 
       {/* Header */}
-        <div className="w-[65%]  lg:w-[60.15%] aspect-[140/28] flex justify-start gap-[3%] items-center ps-[4%] ">
-                  <div className="w-[10%] aspect-[5/4] bg-[#D8D8D8] rounded-[.5vw] text-[6vw] md:text-[6vw] lg:text-[2vw] font-semibold flex items-center justify-center">
+        <div className="w-[65%] lg:w-[60.15%] aspect-[140/21] flex justify-start gap-[3%] items-center ps-[3.5%] ">
+                  <div className="w-[7%] aspect-[5/4] bg-[#D8D8D8] rounded-[.5vw] text-[4vw] md:text-[3vw] lg:text-[1.7vw] font-semibold flex items-center justify-center">
                     { isSelected ? <FaShippingFast /> : <MdLocalShipping /> } 
                   </div>
-                  <div className="w-[75%] h-[75%] flex gap-[2%] items-center justify-start ">
+                  <div className="w-[75%] h-[55%] flex gap-[5%] items-center justify-start ">
                     <div className=" text-[4vw] md:text-[3vw] lg:text-[1.1vw]  font-semibold text-[#F2591A]">
                       DELIVERY ADDRESS 
                     </div>
-                    {/* <img className="w-[23.1%] aspect-square" src={selectedmark} alt="selected" /> */}
                     <div className="text-[4.5vw] md:text-[3.7vw] lg:text-[1.3vw] pt-[2%]">{ isSelected ? <FiCheckCircle /> : null}</div>
                   </div>
                 </div>
 
       {/* Address */}
-      <div className="w-[62.17%] aspect-[508/27] ml-[7.83%] flex items-center justify-between text-[5vw] md:text-[4vw] lg:text-[1.3vw] font-semibold">
+      <div className="w-[62.17%] aspect-[508/27] ml-[9.3%] flex items-center justify-between text-[4vw] md:text-[3vw] lg:text-[1.1vw] font-semibold">
         <p>
           {fullName}, {landmark}, {area}, {city}, {district}, {pincode}, hoNo {houseNo}, {phoneNumber}
         </p>
@@ -62,8 +61,8 @@ function AddressCard({
       {!isSelected && (
         <button
           onClick={onDeliverHere}
-          className=" cursor-pointer w-[45%] md:w-[25%] aspect-[175/47] bg-[#f2591a] ms-[4%] mt-3 rounded-[4vw] text-white font-semibold
-          text-[5vw] md:text-[2.5vw] lg:text-[1.3vw]"
+          className=" cursor-pointer w-[35%] md:w-[17%] aspect-[175/47] bg-[#f2591a] ms-[7.5%] mt-3 rounded-[4vw] text-white font-semibold
+          text-[4.5vw] md:text-[2.1vw] lg:text-[1.1vw]"
         >
           Deliver here
         </button>

@@ -60,10 +60,10 @@ function CartHome() {
         {/* Main Section */}
         <div className="flex flex-col lg:flex-row justify-between gap-[2vw] w-full mb-[3vw]">
           {/* Cart Items */}
-          <div className="w-full lg:w-[65%] h-auto md:max-h-[70vh] overflow-y-auto border rounded-[1vw] flex justify-center shadow-[0_0_8px_rgba(0,0,0,0.3)] [scrollbar-width:none] [-ms-overflow-style:none] [&::-webkit-scrollbar]:hidden">
+          <div className="w-full lg:w-[65%] h-auto md:max-h-[70vh] overflow-y-auto border border-[#C3C3C3] rounded-[1vw] flex justify-center  [scrollbar-width:none] [-ms-overflow-style:none] [&::-webkit-scrollbar]:hidden">
             <div className="w-[97.8%] mt-[1vw] flex flex-col">
               {/* Table Header */}
-              <div className="hidden md:flex w-full border-b pb-[.5vw]">
+              <div className="hidden md:flex w-full border-b border-[#C3C3C3] pb-[.5vw]">
                 <div className="w-[48%] flex justify-start items-center px-[3vw]">
                   <h6 className="text-[clamp(1rem,1.2vw,1.5rem)] font-semibold">Products</h6>
                 </div>

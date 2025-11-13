@@ -15,7 +15,7 @@ function AddressAddAndForm({ isAddress, onCancel }) {
   };
 
   return (
-    <div className="mb-[6vh] lg:mb-[2vh]  rounded-[1vw]  overflow-hidden  p-[3%] md:p-[1%] shadow-xl">
+    <div className="mb-[6vh] lg:mb-[2vh] bg-white  rounded-[1vw]  overflow-hidden  p-[3%] md:p-[1%] shadow-md">
       {isOpen ? (
         <div className="w-full aspect-[824/615]">
           <AddressForm

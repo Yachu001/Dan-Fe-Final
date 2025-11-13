@@ -2,6 +2,7 @@ import React, { useEffect, useState } from "react";
 import { useSelector } from "react-redux";
 import { applayVoucher, checkoutSession, getSummery } from "../../API/userApi";
 import { loadStripe } from "@stripe/stripe-js";
+import aedicon from "../../assets/images/main/aedicon.png"
 
 function PaymentCard({ userIds, cart }) {
   const { userId } = useSelector((state) => state.auth);
@@ -53,7 +54,7 @@ function PaymentCard({ userIds, cart }) {
   };
 
   return (
-    <div className="w-full  max-w-[550px] md:max-w-[600px] lg-max-w-[700px]  xl:max-w-[800px] aspect-[440/530]  bg-white rounded-[2vw] md:rounded-[1.5vw] p-[5%] md:p-[3%] shadow-lg lg:ms-[3%]  flex flex-col justify-between transition-all duration-300">
+    <div className="w-full  max-w-[550px] md:max-w-[600px] lg-max-w-[700px]  xl:max-w-[800px] aspect-[440/530]  bg-white rounded-[2vw] md:rounded-[1.5vw] p-[5%] shadow-lg lg:ms-[3%]  flex flex-col justify-between transition-all duration-300">
       {/* Header */}
       <div className="mb-6 text-center md:text-left">
         <p className=" text-[clamp(2rem,2.5rem,3vw)] md:text-[clamp(2.5rem,3vw,3.5rem)] lg:text-[clamp(1.1rem,1.5vw,1.9rem)] font-semibold">
@@ -66,14 +67,14 @@ function PaymentCard({ userIds, cart }) {
         <input
           onChange={(e) => setCode(e.target.value)}
           placeholder="Discount voucher"
-          className="flex-1 bg-[#f4f4f4] rounded-[5vw] md:rounded-[4vw] lg:rounded-[2vw] p-[3%] 
+          className="flex-1 bg-[#f4f4f4] rounded-[5vw] md:rounded-[4vw] lg:rounded-[2vw] px-[5%] py-[3%] 
           text-[clamp(1.7rem,1.9rem,2.1vw)] md:text-[clamp(2rem,2.5vw,3rem)] lg:text-[clamp(1rem,1.5vw,2rem)]
           shadow-inner outline-none focus:ring-2 focus:ring-black/40"
         />
         <button
           onClick={fetchVoucher}
-          className="bg-black text-white px-5 lg:px-[1.5vw] py-2 md:py-2 rounded-[5vw] md:rounded-[4vw] lg:rounded-[2vw] font-semibold 
-          text-[clamp(1.5rem,1.7rem,1.9vw)] md:text-[clamp(2rem,2.5vw,3rem)] lg:text-[clamp(1.5rem,2vw,2.2rem)]
+          className="bg-black text-white px-5 lg:px-[1.5vw] py-[3%] lg:py-[4%] rounded-[5vw] md:rounded-[4vw] lg:rounded-[2vw] font-semibold 
+          text-[clamp(1.5rem,1.7rem,1.9vw)] md:text-[clamp(2rem,2.3vw,2.7rem)] lg:text-[clamp(1.3rem,1.5vw,1.7rem)]
           hover:scale-[1.03] hover:bg-black/80 transition"
         >
           Apply
@@ -85,25 +86,45 @@ function PaymentCard({ userIds, cart }) {
       text-[clamp(1.3rem,1.5rem,1.9vw)] md:text-[clamp(1.7rem,1.9vw,2.3rem)] lg:text-[clamp(1.1rem,1.3vw,1.5rem)]">
         <div className="flex justify-between font-medium">
           <span>Sub Total</span>
-          <span>
-            AED {tottelAmmount ? (Number(tottelAmmount).toFixed(2)) : "00"}
+          <span className="flex items-center">
+            <img
+              src={aedicon}
+              alt="AED"
+              className="h-[.7em] w-auto mr-[0.3em] inline-block align-baseline"
+            />
+            {tottelAmmount ? Number(tottelAmmount).toFixed(2) : "00"}
           </span>
         </div>
         <div className="flex justify-between">
           <span>Discount</span>
-          <span>AED {discountRate  ? (Number(discountRate)).toFixed(2) : "00"}</span>
+          <span className="flex items-center">
+            <img
+              src={aedicon}
+              alt="AED"
+              className="h-[.7em] w-auto mr-[0.3em] inline-block align-baseline"
+            /> {discountRate  ? (Number(discountRate)).toFixed(2) : "00"}</span>
         </div>
 
         {voucherDiscount && (
           <div className="flex justify-between">
             <span>Voucher Discount</span>
-            <span>AED {voucherDiscount ? (Number(voucherDiscount)).toFixed(2) : "00"}</span>
+            <span className="flex items-center">
+              <img
+              src={aedicon}
+              alt="AED"
+              className="h-[.7em] w-auto mr-[0.3em] inline-block align-baseline"
+            /> {voucherDiscount ? (Number(voucherDiscount)).toFixed(2) : "00"}</span>
           </div>
         )}
 
         <div className="flex justify-between border-t pt-2 mt-2">
           <span>Delivery Charges</span>
-          <span>{tottelAmmount > 0 ? "AED 0.00" : "AED 0.00"}</span>
+          <span className="flex items-center">
+            <img
+              src={aedicon}
+              alt="AED"
+              className="h-[.7em] w-auto mr-[0.3em] inline-block align-baseline"
+            />{tottelAmmount > 0 ? "0.00" : "0.00"}</span>
         </div>
       </div>
 
@@ -120,8 +141,8 @@ function PaymentCard({ userIds, cart }) {
       {/* Pay Button */}
       <button
         onClick={makePayment}
-        className="mt-6 bg-black text-white rounded-[5vw] md:rounded-[4vw] lg:rounded-[2vw] py-2 font-semibold
-        text-[clamp(1.3rem,1.5rem,1.7vw)] md:text-[clamp(2rem,2.5vw,3rem)] lg:text-[clamp(1.5rem,2vw,2.2rem)]
+        className="mt-6 bg-black text-white rounded-[5vw] md:rounded-[4vw] lg:rounded-[2vw] py-[4%] lg:py-[2%] font-semibold
+        text-[clamp(1.3rem,1.5rem,1.7vw)] md:text-[clamp(2rem,2.5vw,3rem)] lg:text-[clamp(1.3rem,1.5rem,1.7rem)]
         hover:scale-[1.02] hover:bg-black/80 transition-all"
       >
         Confirm & Pay

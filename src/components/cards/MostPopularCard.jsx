@@ -1,5 +1,6 @@
 import React from "react";
 import toprightarrowcircle from "../../assets/images/components/toprightarrowcircle.png";
+import aedicon from "../../assets/images/main/aedicon.png"
 
 const MostPopularCard = ({ image, title, offer, price, click }) => {
   return (
@@ -72,13 +73,20 @@ const MostPopularCard = ({ image, title, offer, price, click }) => {
           {offer}% OFF
         </h6>
         <p
-          className="
-            text-[clamp(.9rem,1.3vw,1.7rem)] lg:text-[clamp(.9rem,1.1vw,1.5rem)]
-            text-gray-600
-          "
-        >
-          USD ${price}
-        </p>
+  className="
+    text-[clamp(.9rem,1.3vw,1.7rem)] flex items-center
+    lg:text-[clamp(.9rem,1.1vw,1.5rem)]
+    text-gray-600
+  "
+>
+  <img
+    src={aedicon}
+    alt="AED"
+    className="h-[.77em] w-auto  mr-[0.4em] inline-block align-baseline"
+  />
+  {Number(price).toFixed(2)}
+</p>
+
       </div>
     </div>
   );
